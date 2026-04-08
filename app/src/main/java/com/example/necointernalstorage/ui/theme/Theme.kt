@@ -2,7 +2,6 @@ package com.example.necointernalstorage.ui.theme
 
 import android.app.Activity
 import android.os.Build
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
@@ -39,9 +38,10 @@ private val LightColorScheme = lightColorScheme(
 
 @Composable
 fun NecoInternalStorageTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
+    // Принудительно светлая тема — игнорируем системную настройку и ночной режим
+    darkTheme: Boolean = false,
+    // Динамические цвета (Android 12+) тоже отключаем, чтобы система не подменяла палитру
+    dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
     val colorScheme = when {
