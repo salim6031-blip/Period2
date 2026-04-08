@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//mnt/c/**)",
+      "Bash(mkdir -p \"/mnt/c/9\")",
+      "Bash(mkdir -p \"C:/9\")",
+      "Read(//c/9/**)",
+      "Bash(adb devices:*)"
+    ]
+  }
+}
