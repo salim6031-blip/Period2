@@ -393,7 +393,9 @@ fun HomeScreen(context: Context) {
                         }
 
                         IconButton(onClick = {
-                            Toast.makeText(context, "Finish", Toast.LENGTH_SHORT).show()
+                            (context as? Activity)?.finishAndRemoveTask()
+                            android.os.Process.killProcess(android.os.Process.myPid())
+                            kotlin.system.exitProcess(0)
                         }) {
                             Icon(
                                 imageVector = Icons.Filled.Close,
